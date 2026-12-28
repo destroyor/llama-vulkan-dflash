@@ -14,6 +14,14 @@ Standard KV cache quantization treats each value independently. TCQ constrains q
 
 At 3.25 bits per value, TCQ produces **lower perplexity than FP16** KV cache (5.802 vs 5.805).
 
+## How is this different from BeeLlama.cpp?
+
+A question that comes up often ([#2](https://github.com/destroyor/llama-vulkan-dflash/issues/2)): how does this project compare to [BeeLlama.cpp](https://github.com/Anbeeld/beellama.cpp)? Both squeeze more context out of the same VRAM by quantizing the KV cache, and both support DFlash speculative decoding — but the approaches differ:
+
+- **Quantization scheme**: this fork uses Trellis-Coded Quantization (TCQ, described above), selected through the `turbo4` / `turbo3_tcq` / `turbo2_tcq` cache types. BeeLlama goes a different route — variance-normalized KV-cache quantization (KVarN), a KV precision tail and SINQ — per its own README.
+- **Fork lineage**: this repo builds on [bunn-llama-cpp](https://github.com/spiritbuun/bunn-llama-cpp), which carries the TCQ work; BeeLlama forks upstream llama.cpp directly.
+- **Backends**: backend support is *not* the main difference — both inherit llama.cpp's backend matrix (see the Supported backends table below, which lists CUDA, HIP, Vulkan and more). This fork simply keeps the Vulkan backend as its headline focus and spells out ready-to-build CUDA and AMD ROCm/HIP recipes at the top of this README.
+
 ## Build
 
 ### NVIDIA (CUDA)
